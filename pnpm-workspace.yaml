@@ -3,3 +3,6 @@ allowBuilds:
   esbuild: true
   utf-8-validate: true
   zlib-sync: true
+permissions:
+  dotenv:
+    skills: [dotenv]
