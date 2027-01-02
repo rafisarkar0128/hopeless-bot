@@ -204,8 +204,8 @@ importers:
         specifier: ^15.0.21
         version: 15.0.21
       i18next:
-        specifier: ^26.7.2
-        version: 26.7.2
+        specifier: ^27.2.17
+        version: 27.2.17
       i18next-fs-backend:
         specifier: ^2.7.5
         version: 2.7.5
@@ -1332,8 +1332,9 @@ packages:
   i18next-fs-backend@2.7.5:
     resolution: {integrity: sha512-5pK9zojTnKJiwp684fnRjM7sG/vD5ImvDR8H+OloSd562pXsB4EuFoqYbBeZNCtEv1d68yuKECCMF3KzLfOpEw==}
 
-  i18next@26.7.2:
-    resolution: {integrity: sha512-RsOY3BeaCDdkk52NeJSFAXELQ2rQXBO/tOub6L8ue2ICPfR/FRDWDOfEDg4xMPd1SqO5goVYQ6i72qWEUB/PPw==}
+  i18next@27.2.17:
+    resolution: {integrity: sha512-VZAEDI25uGsPVmOAeYk8a29XSGmTrJEP83ajqUNXWO301xSAV7/tWMcobE3nkPnI74dZtyo+f7qBLxHCQJYF1w==}
+    engines: {node: '>=22'}
     peerDependencies:
       typescript: ^5 || ^6 || ^7
     peerDependenciesMeta:
@@ -2841,7 +2842,7 @@ snapshots:
 
   i18next-fs-backend@2.7.5: {}
 
-  i18next@26.7.2: {}
+  i18next@27.2.17: {}
 
   ignore-by-default@1.0.1: {}
 
