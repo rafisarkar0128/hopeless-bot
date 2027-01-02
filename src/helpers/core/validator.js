@@ -10,7 +10,7 @@ function validateConfig(client) {
 
   const errors = [];
   const warnings = [];
-  const { defaultLocale, availableLocales, bot, mongodbUri, dashboard, lavalink } = client.config;
+  const { defaultLocale, availableLocales, bot, mongodbUri, lavalink } = client.config;
   const env = chalk.cyanBright(".env");
 
   // Checking if default locale was provided or not

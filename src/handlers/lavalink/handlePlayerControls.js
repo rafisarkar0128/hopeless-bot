@@ -18,8 +18,7 @@ async function handlePlayerControls(client, message, player) {
   const collector = message.createMessageComponentCollector({
     filter: async (b) => {
       if (b.member instanceof GuildMember) {
-        let isSameVoiceChannel = clientMember?.voice.channelId === b.member.voice.channelId;
-        if (isSameVoiceChannel) return true;
+        if (clientMember?.voice.channelId === b.member.voice.channelId) return true;
       }
       await b.reply({
         content: t("player:notConnected", {

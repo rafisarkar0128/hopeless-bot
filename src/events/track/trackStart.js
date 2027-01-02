@@ -51,12 +51,7 @@ module.exports = class Event extends BaseEvent {
     await channel.send({
       content: t("player:playingTrack", {
         lng: locale,
-        track:
-          "`" +
-          client.utils.sliceString(track.info.title, 37) +
-          " - " +
-          client.utils.sliceString(track.info.author, 24) +
-          "`",
+        track: `\`${client.utils.sliceString(track.info.title, 37)} - ${client.utils.sliceString(track.info.author, 24)}\``,
       }),
       components: [
         new ActionRowBuilder().addComponents(

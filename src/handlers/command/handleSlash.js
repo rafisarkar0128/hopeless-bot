@@ -1,4 +1,4 @@
-const { ChannelType, EmbedBuilder } = require("discord.js");
+const { ChannelType } = require("discord.js");
 const { t } = require("i18next");
 
 /**
@@ -147,10 +147,10 @@ async function handleSlash(client, interaction) {
     await command.executeSlash(client, interaction, metadata);
   } catch (error) {
     if (client.config.debug) {
-      client.logger.error("An error occurred: " + error.message);
+      client.logger.error(`An error occurred: ${error.message}`);
       client.logger.debug(error);
     } else {
-      client.logger.error("An error occurred: " + error.message);
+      client.logger.error(`An error occurred: ${error.message}`);
     }
 
     return await errorReply(t("handlers:command.error", { lng: locale, command: commandName }));

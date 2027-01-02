@@ -9,7 +9,7 @@ const { t } = require("i18next");
  * @returns {EmbedBuilder}
  */
 function getMissingArgsEmbed(client, command, metadata) {
-  let examples = [];
+  const examples = [];
   for (const example of command.details.examples) {
     examples.push(`- ${example.replace("{prefix}", metadata.prefix)}`);
   }
@@ -98,7 +98,7 @@ async function handlePrefix(client, message, metadata, regex) {
 
   if (message.inGuild()) {
     const clientMember = message.guild.members.resolve(client.user);
-    let mustHavePerms = ["ViewChannel", "SendMessages", "EmbedLinks", "ReadMessageHistory"];
+    const mustHavePerms = ["ViewChannel", "SendMessages", "EmbedLinks", "ReadMessageHistory"];
 
     if (!clientMember.permissions.has(mustHavePerms)) {
       errEmbed.setDescription(
@@ -209,10 +209,10 @@ async function handlePrefix(client, message, metadata, regex) {
     return await command.executePrefix(client, message, args, metadata);
   } catch (error) {
     if (client.config.debug) {
-      client.logger.error("An error occurred: " + error.message);
+      client.logger.error(`An error occurred: ${error.message}`);
       client.logger.debug(error);
     } else {
-      client.logger.error("An error occurred: " + error.message);
+      client.logger.error(`An error occurred: ${error.message}`);
     }
 
     errEmbed.setDescription(t("handlers:command.error", { lng: locale, command: commandName }));

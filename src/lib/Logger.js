@@ -9,7 +9,7 @@ const figures = require("figures").default;
  */
 class Logger {
   /** @private */
-  _padEnd(str, targetLength) {
+  #padEnd(str, targetLength) {
     str = String(str);
     targetLength = parseInt(targetLength, 10) || 0;
 
@@ -25,7 +25,7 @@ class Logger {
   }
 
   /** @private */
-  _arrayify(x) {
+  #arrayify(x) {
     return Array.isArray(x) ? x : [x];
   }
 
@@ -35,8 +35,8 @@ class Logger {
    * @param {any} str
    * @returns {string}
    */
-  _formatMessage(str) {
-    return format(...this._arrayify(str));
+  #formatMessage(str) {
+    return format(...this.#arrayify(str));
   }
 
   /**
@@ -44,7 +44,7 @@ class Logger {
    * @private
    * @returns {string}
    */
-  get _dateTime() {
+  get #dateTime() {
     return chalk.grey(DateTime.now().toFormat("[dd/MM/yyyy] [hh:mm:ss a]"));
   }
 
@@ -53,7 +53,7 @@ class Logger {
    * @private
    * @returns {string}
    */
-  get _filename() {
+  get #filename() {
     const _ = Error.prepareStackTrace;
     Error.prepareStackTrace = (error, stack) => stack;
     const { stack } = new Error();
@@ -62,9 +62,9 @@ class Logger {
     const callers = stack.map((x) => x.getFileName());
     const FilePath = callers.find((x) => x !== callers[0]);
     let file = FilePath ? basename(FilePath) : "anonymous";
-    file = file.length > 20 ? file.substring(0, 17) + "..." : file;
+    file = file.length > 20 ? `${file.substring(0, 17)}...` : file;
 
-    return chalk.grey(`[${chalk.cyan(this._padEnd(file, 20))}]`);
+    return chalk.grey(`[${chalk.cyan(this.#padEnd(file, 20))}]`);
   }
 
   /**
@@ -74,12 +74,12 @@ class Logger {
    * @param {...any} args
    * @returns {string}
    */
-  _buildLog(typeString, ...args) {
+  #buildLog(typeString, ...args) {
     const meta = [];
     let msg = "";
 
-    meta.push(this._dateTime);
-    meta.push(this._filename);
+    meta.push(this.#dateTime);
+    meta.push(this.#filename);
     meta.push(chalk.grey(`[${typeString}]`));
     meta.push(chalk.grey(figures.pointer));
 
@@ -87,10 +87,10 @@ class Logger {
       if (args[0] instanceof Error) {
         msg = args[0];
       } else {
-        msg = this._formatMessage(args);
+        msg = this.#formatMessage(args);
       }
     } else {
-      msg = this._formatMessage(args);
+      msg = this.#formatMessage(args);
     }
 
     if (msg instanceof Error && msg.stack) {
@@ -110,8 +110,8 @@ class Logger {
    * @returns {void}
    */
   info(...content) {
-    const typeString = chalk.blue(this._padEnd("INFO", 7));
-    console.log(this._buildLog(typeString, ...content));
+    const typeString = chalk.blue(this.#padEnd("INFO", 7));
+    console.log(this.#buildLog(typeString, ...content));
   }
 
   /**
@@ -120,78 +120,78 @@ class Logger {
    * @returns {void}
    */
   warn(...content) {
-    const typeString = chalk.yellow(this._padEnd("WARNING", 7));
-    console.log(this._buildLog(typeString, ...content));
+    const typeString = chalk.yellow(this.#padEnd("WARNING", 7));
+    console.log(this.#buildLog(typeString, ...content));
   }
 
   /**
    * For logging error type messages
    * @param {Error|string} content - defaults to red but can be modified with colors
-   * @return {void}
+   * @returns {void}
    */
   error(...content) {
-    const typeString = chalk.red(this._padEnd("ERROR", 7));
-    console.log(this._buildLog(typeString, ...content));
+    const typeString = chalk.red(this.#padEnd("ERROR", 7));
+    console.log(this.#buildLog(typeString, ...content));
   }
 
   /**
    * For logging debug type messages
    * @param {string|string[]|any} content - defaults to green but can be modified with colors
-   * @return {void}
+   * @returns {void}
    */
   debug(...content) {
-    const typeString = chalk.magenta(this._padEnd("DEBUG", 7));
-    console.log(this._buildLog(typeString, ...content));
+    const typeString = chalk.magenta(this.#padEnd("DEBUG", 7));
+    console.log(this.#buildLog(typeString, ...content));
   }
 
   /**
    * For logging success type messages to test if the code is working as expected
    * @param {string|string[]|any} content - Can be modified with colors
-   * @return {void}
+   * @returns {void}
    */
   success(...content) {
-    const typeString = chalk.green(this._padEnd("SUCCESS", 7));
-    console.log(this._buildLog(typeString, ...content));
+    const typeString = chalk.green(this.#padEnd("SUCCESS", 7));
+    console.log(this.#buildLog(typeString, ...content));
   }
 
   /**
    * For logging anything
    * @param {string|string[]|any} content - Can be modified with colors
-   * @return {void}
+   * @returns {void}
    */
   log(...content) {
-    const typeString = chalk.white(this._padEnd("LOG", 7));
-    console.log(this._buildLog(typeString, ...content));
+    const typeString = chalk.white(this.#padEnd("LOG", 7));
+    console.log(this.#buildLog(typeString, ...content));
   }
 
   /**
    * For logging pause type messages
    * @param {string|string[]|any} content - Can be modified with colors
-   * @return {void}
+   * @returns {void}
    */
   pause(...content) {
-    const typeString = chalk.yellow(this._padEnd("PAUSE", 7));
-    console.log(this._buildLog(typeString, ...content));
+    const typeString = chalk.yellow(this.#padEnd("PAUSE", 7));
+    console.log(this.#buildLog(typeString, ...content));
   }
 
   /**
    * For logging start type messages
    * @param {string|string[]|any} content - Can be modified with colors
-   * @return {void}
+   * @returns {void}
    */
   start(...content) {
-    const typeString = chalk.green(this._padEnd("START", 7));
-    console.log(this._buildLog(typeString, ...content));
+    const typeString = chalk.green(this.#padEnd("START", 7));
+    console.log(this.#buildLog(typeString, ...content));
   }
 
   /**
    * For logging star (special) type messages
    * @param {string|string[]|any} content - Can be modified with colors
-   * @return {void}
+   * @returns {void}
    */
   star(...content) {
-    const typeString = chalk.yellow(this._padEnd("STAR", 7));
-    console.log(this._buildLog(typeString, ...content));
+    const typeString = chalk.yellow(this.#padEnd("STAR", 7));
+    console.log(this.#buildLog(typeString, ...content));
   }
 }
 

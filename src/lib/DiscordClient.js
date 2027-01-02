@@ -14,7 +14,7 @@ const resources = require("@resources/index.js");
 
 /**
  * The client for this bot.
- * @extends {Client}
+ * @augments {Client}
  */
 class DiscordClient extends Client {
   /** The base configuration file */

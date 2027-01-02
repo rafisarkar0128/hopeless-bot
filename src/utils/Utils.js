@@ -40,16 +40,16 @@ class Utils {
    * // output => "1st" || "2nd" || "3rd" || "20th" || "any number with suffix"
    */
   addSuffix(number) {
-    if (number % 100 >= 11 && number % 100 <= 13) return number + "th";
+    if (number % 100 >= 11 && number % 100 <= 13) return `${number}th`;
     switch (number % 10) {
       case 1:
-        return number + "st";
+        return `${number}st`;
       case 2:
-        return number + "nd";
+        return `${number}nd`;
       case 3:
-        return number + "rd";
+        return `${number}rd`;
     }
-    return number + "th";
+    return `${number}th`;
   }
 
   /**
@@ -75,7 +75,7 @@ class Utils {
       joinRight: `┤`,
       joinJoin: `┼`,
     };
-    let tableBorder = {};
+    const tableBorder = {};
     Object.keys(borders).forEach((key) => {
       tableBorder[key] = chalk[color](borders[key]);
     });
@@ -146,7 +146,7 @@ class Utils {
   sliceString(string, index) {
     if (!index) return string;
     if (string.length <= index) return string;
-    return string.slice(0, index - 3) + "...";
+    return `${string.slice(0, index - 3)}...`;
   }
 
   /**
@@ -154,7 +154,7 @@ class Utils {
    * If the 'long' parameter is true, returns the time in long form (e.g., '1 day 2 hours 3 minutes 4 seconds').
    *
    * @param {number} ms - Time in milliseconds.
-   * @param {string} [type="short"] - The format type ("short", "long", "clock"). default is "short".
+   * @param {string} [type] - The format type ("short", "long", "clock"). Default is "short".
    * @returns {string} The formatted time string.
    * @example
    * client.utils.formatTime(93784000, "short"); // Can be left empty for default
@@ -279,7 +279,7 @@ class Utils {
    *
    * @param {number} current - The current progress value.
    * @param {number} total - The total value representing 100% progress.
-   * @param {number} [size=20] - The length of the progress bar (number of characters).
+   * @param {number} [size] - The length of the progress bar (number of characters). Default is 20.
    * @returns {string} A string representing the progress bar and percentage.
    * @example
    * // Returns something like: "▓▓▓▓▓░░░░░░░░░░░░░░░░ 25%"
@@ -297,7 +297,7 @@ class Utils {
    * Converts a number of bytes into a human-readable string with appropriate units (e.g., KB, MB).
    *
    * @param {number} bytes - The number of bytes.
-   * @param {number} [decimals=2] - Number of decimal places to include.
+   * @param {number} [decimals] - Number of decimal places to include. Default is 2.
    * @returns {string} The formatted string with size units.
    * @example
    * // Returns "1.23 MB"
@@ -332,7 +332,7 @@ class Utils {
    * Supports decimal and other radix bases (2-36).
    *
    * @param {*} value - The value to parse (string, number, etc).
-   * @param {number} [radix=10] - The base for parsing (2-36). Default is 10.
+   * @param {number} [radix] - The base for parsing (2-36). Default is 10.
    * @returns {number|null} The parsed integer, or null if invalid.
    * @example
    * client.utils.parseInt("42");           // Returns 42

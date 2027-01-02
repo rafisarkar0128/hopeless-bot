@@ -17,14 +17,10 @@ const BaseManager = require("./BaseManager.js");
 
 /**
  * Manages Database methods for Guilds and stores their cache.
- * @extends {BaseManager}
+ * @augments {BaseManager}
  * @abstract
  */
 class GuildManager extends BaseManager {
-  constructor(client) {
-    super(client);
-  }
-
   /**
    * A getter function to get the collection
    * @returns {import("mongodb").Collection}

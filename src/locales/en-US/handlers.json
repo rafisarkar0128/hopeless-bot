@@ -14,7 +14,9 @@
     "usageTitle": "Usage",
     "examplesTitle": "Examples",
     "syntaxFooter": "Syntax: [] = optional, <> = required",
-    "noMentionEveryone": "You can’t use this command with @everyone or @here. Use the slash command instead."
+    "noMentionEveryone": "You can’t use this command with @everyone or @here. Use the slash command instead.",
+    "slashOnly": "The **{{command}}** command can only be used as a slash command.",
+    "prefixOnly": "The **{{command}}** command can only be used with a prefix."
   },
   "button": {
     "error": "Something went wrong while processing the button interaction. Please try again later.",

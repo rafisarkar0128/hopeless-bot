@@ -3,7 +3,7 @@ const chalk = require("chalk");
 
 /**
  * A new Event extended from BaseEvent
- * @extends {BaseEvent}
+ * @augments {BaseEvent}
  */
 module.exports = class Event extends BaseEvent {
   constructor() {

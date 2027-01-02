@@ -1,3 +1,6 @@
+> [!WARNING]
+> This repository is on hold. A brand new version of the bot will be released in future. The new version will strickly be the implementation of [djs-prototype](https://github.com/rafisarkar0128/djs-prototype), which is a template for building highly scalable and customizable discord bots. The new version will be released in future with (potentially a new name) and a new codebase. The current version will not receive any updates or support, except for monthly dependency updates and known bugs. Please do not open any issues or pull requests for the current version. Thank you for your understanding.
+
 # 🚀 Hopeless - A Discord Music Bot
 
 **Hopeless** is a discord bot, specially made for **Music Streaming**. It is built along with [discord.js](https://github.com/discordjs/discord.js), a powerful [Node.js](https://nodejs.org) module that allows you to easily interact with the [Discord API](https://discord.com/developers/docs/intro), and [Lavalink](https://github.com/lavalink-devs/lavalink), a powerful audio streaming server.
@@ -41,6 +44,10 @@ Before you get started, you need to have the following:
 
 ## 🚀 Get Started
 
+> [!CAUTION]
+> The current version of the bot is not maintained and is a legacy version. Long-term deployment is not recommended.
+> For testing purposes, and to explore the bot's features, you can still set it up and run it.
+
 1. First clone the repository and change the directory:
 
 ```bash
@@ -48,28 +55,28 @@ git clone https://github.com/rafisarkar0128/hopeless-bot.git
 cd hopeless-bot
 ```
 
-1. Install the required packages:
+2. Install the required packages:
 
 ```bash
 npm install
 ```
 
-1. Copy `example.lavalink-nodes.js` to `lavalink-nodes.js` and add your external nodes here (if you are going to use any).
+3. Copy `example.lavalink-nodes.js` to `lavalink-nodes.js` and add your external nodes here (if you are going to use any).
 
-1. Copy `.env.example` to `.env` and fill in all the required values.
+4. Copy `.env.example` to `.env` and fill in all the required values.
 
-1. Now go to [Discord Developer Page](https://discord.com/developers/applications) select your application and head to OAuth2 tab. In OAuth2 URL Generator select "bot" and "application.commands" scopes, scroll down select "Administrator" permission, copy the URL, open the URL and invite the bot to your server.
+5. Now go to [Discord Developer Page](https://discord.com/developers/applications) select your application and head to OAuth2 tab. In OAuth2 URL Generator select "bot" and "application.commands" scopes, scroll down select "Administrator" permission, copy the URL, open the URL and invite the bot to your server.
 
-1. Start the bot:
+6. Start the bot:
 
 ```bash
 npm start
 npm run dev # if you want to run in dev mode
 ```
 
-1. Start using the bot. Use `/ping` or `/play` commands.
+7. Start using the bot. Use `/ping` or `/play` commands.
 
-### NOTE
+#### NOTE
 
 By default, the bot loads slash commands globally. To load slash commands only in specified guild, go to `.env`, change the value of `GLOBAL_COMMANDS` to `false`. This will make sure that the slash commands are available only in the specified guild.
 
@@ -84,7 +91,7 @@ npm run devShard # if you want to run in dev mode
 
 ## 📜 Commands
 
-> There will be a dedicated markdown file for commands in future.
+> There will be a dedicated section in docs / website for commands in future.
 > For now here are some public commands of the bot.
 
 | Name     | Description                                    |
@@ -112,6 +119,9 @@ Here are some examples of how to use the bot effectively:
 
 ## 🤝 Contributing
 
+> [!IMPORTANT]
+> As of now, pull requests are not accepted.
+
 Please check the [issues page](https://github.com/rafisarkar0128/hopeless-bot/issues) for open issues and feature requests.
 
 Thank you for your interest in contributing to this project! Remember to follow these guidelines when contributing:
@@ -126,7 +136,7 @@ Thank you for your interest in contributing to this project! Remember to follow 
 
 ## 📄 License
 
-This project is licensed under the MIT License. See the [LICENSE](LICENSE) file for details.
+This project is licensed under the MIT License. See the [LICENSE](./LICENSE) file for details.
 
 ## 👥 Contributors
 
@@ -146,10 +156,10 @@ Thanks go to these wonderful people for their contributions:
 [issues-shield]: https://img.shields.io/github/issues/rafisarkar0128/hopeless-bot?style=for-the-badge
 [issues-url]: https://github.com/rafisarkar0128/hopeless-bot/issues
 [license-shield]: https://img.shields.io/github/license/rafisarkar0128/hopeless-bot?style=for-the-badge
-[license-url]: https://github.com/rafisarkar0128/hopeless-bot/blob/master/LICENSE
+[license-url]: https://github.com/rafisarkar0128/hopeless-bot/blob/main/LICENSE
 [codeql]: https://img.shields.io/github/actions/workflow/status/rafisarkar0128/hopeless-bot/codeql.yml?style=for-the-badge&logo=github&label=Codeql
 [codeql-url]: https://github.com/rafisarkar0128/hopeless-bot/actions/workflows/codeql.yml
 [dependency-review]: https://img.shields.io/github/actions/workflow/status/rafisarkar0128/hopeless-bot/dependency-review.yml?style=for-the-badge&label=Dependency%20Review&logo=github
 [dependency-review-url]: https://github.com/rafisarkar0128/hopeless-bot/actions?query=workflow%3A%22Dependency+Review%22
-[code-factor]: https://img.shields.io/codefactor/grade/github/rafisarkar0128/node?logo=codefactor&logoColor=%23F44A6A&style=for-the-badge
-[code-factor-url]: https://www.codefactor.io/repository/github/rafisarkar0128/node
+[code-factor]: https://img.shields.io/codefactor/grade/github/rafisarkar0128/hopeless-bot?logo=codefactor&logoColor=%23F44A6A&style=for-the-badge
+[code-factor-url]: https://www.codefactor.io/repository/github/rafisarkar0128/hopeless-bot

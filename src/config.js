@@ -62,7 +62,6 @@ module.exports = {
    */
   mongodbOptions: {
     dbName: "hopeless",
-    timeoutMS: 10000,
     connectTimeoutMS: 30000,
     directConnection: false,
   },

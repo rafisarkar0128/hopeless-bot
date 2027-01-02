@@ -226,8 +226,8 @@ module.exports = class Command extends BaseCommand {
 
       case "track":
       case "search": {
-        let track = response.tracks.shift();
-        let position = await this.loadTracks(player, track, playOption);
+        const track = response.tracks.shift();
+        const position = await this.loadTracks(player, track, playOption);
         return {
           message: t("player:addTrack", {
             lng,

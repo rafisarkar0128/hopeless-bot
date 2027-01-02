@@ -19,7 +19,7 @@ async function loadLocales(client) {
     showSupportNotice: false,
     initAsync: false,
     load: "currentOnly",
-    ns: ["commands", "context", "embeds", "misc", "handlers", "player"],
+    ns: ["commands", "context", "embeds", "misc", "handlers", "player", "buttons"],
     defaultNS: false,
     fallbackNS: false,
     fallbackLng: ["en-US"],

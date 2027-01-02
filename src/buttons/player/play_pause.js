@@ -37,12 +37,7 @@ module.exports = class Button extends BaseButton {
       await interaction.channel.send({
         content: t("player:resumedBy", {
           lng: metadata.locale,
-          position:
-            "`" +
-            client.utils.formatTime(player.position, "clock") +
-            "/" +
-            client.utils.formatTime(player.queue.current.info.duration, "clock") +
-            "`",
+          position: `\`${client.utils.formatTime(player.position, "clock")}/${client.utils.formatTime(player.queue.current.info.duration, "clock")}\``,
           user: `<@${interaction.user.id}>`,
         }),
         allowedMentions: { parse: [] },
@@ -54,12 +49,7 @@ module.exports = class Button extends BaseButton {
     await interaction.channel.send({
       content: t("player:pausedBy", {
         lng: metadata.locale,
-        position:
-          "`" +
-          client.utils.formatTime(player.position, "clock") +
-          "/" +
-          client.utils.formatTime(player.queue.current.info.duration, "clock") +
-          "`",
+        position: `\`${client.utils.formatTime(player.position, "clock")}/${client.utils.formatTime(player.queue.current.info.duration, "clock")}\``,
         user: `<@${interaction.user.id}>`,
       }),
       allowedMentions: { parse: [] },

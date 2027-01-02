@@ -120,10 +120,10 @@ async function handleButton(client, interaction) {
     await button.execute(client, interaction, metadata);
   } catch (error) {
     if (client.config.debug) {
-      client.logger.error("An error occurred: " + error.message);
+      client.logger.error(`An error occurred: ${error.message}`);
       client.logger.debug(error);
     } else {
-      client.logger.error("An error occurred: " + error.message);
+      client.logger.error(`An error occurred: ${error.message}`);
     }
 
     return await errorReply(t("handlers:button.error", { lng: locale }));

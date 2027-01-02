@@ -2,7 +2,7 @@ const Base = require("./Base.js");
 
 /**
  * Represents a discord guild (or a server) on Database.
- * @extends {Base}
+ * @augments {Base}
  */
 class Guild extends Base {
   /**

@@ -12,7 +12,7 @@ module.exports = class Event extends BaseEvent {
    * @param {import("lavalink-client").Track} track
    * @returns {Promise<void>}
    */
-  async execute(client, player, track) {
+  async execute(client, player, _track) {
     /** @type {import("discord.js").TextBasedChannel} */
     const channel = client.channels.cache.get(player.textChannelId);
     if (!channel) return;
@@ -24,8 +24,9 @@ module.exports = class Event extends BaseEvent {
       });
       if (message) await message.delete();
     } catch (error) {
-      if (client.config.debug)
+      if (client.config.debug) {
         client.logger.debug("Failed to delete message after track end", error);
+      }
     }
   }
 };

@@ -66,6 +66,10 @@ module.exports = class Command extends BaseCommand {
       await message.author.send({ embeds: [songEmbed] });
       await message.reply(t("commands:grab.checkDM", { lng: metadata.locale }));
     } catch (error) {
+      if (client.config.debug) {
+        client.logger.error(`An error occurred: ${error.message}`);
+        client.logger.debug(error);
+      }
       await message.reply(t("commands:grab.DMfailed", { lng: metadata.locale }));
     }
   }
@@ -99,6 +103,10 @@ module.exports = class Command extends BaseCommand {
       await interaction.user.send({ embeds: [songEmbed] });
       await interaction.followUp(t("commands:grab.checkDM", { lng: metadata.locale }));
     } catch (error) {
+      if (client.config.debug) {
+        client.logger.error(`An error occurred: ${error.message}`);
+        client.logger.debug(error);
+      }
       await interaction.followUp(t("commands:grab.DMfailed", { lng: metadata.locale }));
     }
   }

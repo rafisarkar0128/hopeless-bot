@@ -2,13 +2,20 @@
 
 ## Supported Versions
 
-The versions listed below are the only supported versions.
+The versions listed below are currently supported with security updates.
 
-| Version | Supported |
-| ------- | --------- |
-| ^3.0.3  | ✅        |
-| <3.0.3  | ❌        |
+| Version | Supported          |
+| ------- | ------------------ |
+| 3.3.x   | :white_check_mark: |
+| < 3.3.0 | :x:                |
 
 ## Reporting a Vulnerability
 
-This project is maintained by a single developer. If you discover any vulnerabilities, please report them by [creating an issue](https://github.com/rafisarkar0128/hopeless-bot/issues) in the repository.
+Please **do not** report security vulnerabilities through public GitHub issues, discussions, or pull requests.
+
+If you discover a security vulnerability in this project, please report it privately:
+
+- **GitHub Private Advisory:** Go to the [Security Advisories](https://github.com/rafisarkar0128/hopeless-bot/security/advisories) tab and click **"Report a vulnerability"**.
+- Alternatively, you can reach out directly via Discord through the [Support Server](https://discord.gg/E6H9VvBdTk) or contact the maintainer directly.
+
+Please include a detailed description of the issue, steps or code to reproduce it, and its potential security impact. Vulnerabilities will be addressed as promptly as possible.

@@ -40,15 +40,13 @@ async function loadEvents(client) {
       width: 15,
     },
     border: client.utils.getTableBorder("yellow"),
-    drawHorizontalLine: (lineIndex, rowCount) => {
-      return (
-        lineIndex === 0 ||
-        lineIndex === 1 ||
-        lineIndex === 2 ||
-        lineIndex === rowCount ||
-        lineIndex === rowCount - 1
-      );
-    },
+    drawHorizontalLine: (lineIndex, rowCount) =>
+      lineIndex === 0 ||
+      lineIndex === 1 ||
+      lineIndex === 2 ||
+      lineIndex === rowCount ||
+      lineIndex === rowCount - 1,
+
     columns: [
       { alignment: "left", width: maxFileNameLength }, // Event Name
       { width: 12 }, // Target

@@ -4,7 +4,7 @@ const { handleAutoplay } = require("@handlers/index");
 
 /**
  * A manager to manage music playback and more
- * @extends {LavalinkManager}
+ * @augments {LavalinkManager}
  */
 class LavalinkClient extends LavalinkManager {
   /**
@@ -34,7 +34,7 @@ class LavalinkClient extends LavalinkManager {
         applyVolumeAsFilter: false,
         clientBasedPositionUpdateInterval: 50,
         defaultSearchPlatform: client.config.lavalink.defaultSearchPlatform,
-        requesterTransformer: requesterTransformer,
+        requesterTransformer,
         onDisconnect: {
           autoReconnect: true,
           destroyPlayer: false,

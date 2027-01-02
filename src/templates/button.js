@@ -37,7 +37,7 @@ module.exports = class Button extends BaseButton {
    * @returns {Promise<void>}
    */
   async execute(client, interaction, metadata) {
-    await interaction.reply("This button is in development.");
+    await interaction.reply(t("button.{name}.reply", { lng: metadata.language }));
     return;
   }
 };

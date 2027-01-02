@@ -8,7 +8,7 @@ const { t } = require("i18next");
 
 /**
  * A new Command extended from BaseCommand
- * @extends {BaseCommand}
+ * @augments {BaseCommand}
  */
 module.exports = class Command extends BaseCommand {
   constructor() {
@@ -56,13 +56,12 @@ module.exports = class Command extends BaseCommand {
   async executePrefix(client, message, args, metadata) {
     const lng = args[0].toLowerCase();
     const { availableLocales } = client.config;
-    const language = client.resources.languages.find((l) => {
-      return (
+    const language = client.resources.languages.find(
+      (l) =>
         l.locale.toLowerCase() === lng ||
         l.name.toLowerCase() === lng ||
         l.native.toLowerCase() === lng
-      );
-    });
+    );
 
     if (!language || !availableLocales.includes(language.locale)) {
       const reply = await message.reply({
@@ -76,7 +75,7 @@ module.exports = class Command extends BaseCommand {
     }
 
     await client.mongodb.guilds.update(message.guildId, "locale", language.locale);
-    const reply = await message.reply({
+    await message.reply({
       content: t("commands:language.reply", {
         lng: language.locale,
         language: `${language.native} (${language.name})`,
@@ -141,13 +140,12 @@ module.exports = class Command extends BaseCommand {
     // If some type of input was provided
     else {
       client.resources.languages
-        .filter((lng) => {
-          return (
+        .filter(
+          (lng) =>
             lng.name.toLowerCase().match(focused) ||
             lng.locale.toLowerCase().match(focused) ||
             lng.native.toLowerCase().match(focused)
-          );
-        })
+        )
         .slice(0, 25)
         .forEach((lng) => {
           languageData.push({

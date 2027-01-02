@@ -12,7 +12,7 @@ module.exports = class Event extends BaseEvent {
    * @param {string} reason
    * @returns {Promise<void>}
    */
-  async execute(client, player, reason) {
+  async execute(client, player, _reason) {
     /** @type {import("discord.js").TextBasedChannel} */
     const channel = client.channels.cache.get(player.textChannelId);
     if (!channel) return;

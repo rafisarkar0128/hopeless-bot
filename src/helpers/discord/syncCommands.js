@@ -24,27 +24,35 @@ async function syncCommands(client) {
     }
 
     // Set the commands in Discord
+    const setTasks = [];
     if (guildCommands.length > 0) {
-      await client.application.commands.set(guildCommands, guildId);
+      setTasks.push(client.application.commands.set(guildCommands, guildId));
     }
     if (globalCommands.length > 0) {
-      await client.application.commands.set(globalCommands);
+      setTasks.push(client.application.commands.set(globalCommands));
     }
+    await Promise.all(setTasks);
   }
 
   // If in development mode, log the changes then push to Discord
   else if (client.config.mode === "development") {
+    const tasks = [];
+
     // Check for commands that are in Discord but not in the codebase anymore
     for (const oldCommand of oldCommands) {
       const newCommand = client.applicationCommands.find((c) => c.name === oldCommand.name);
 
-      // If the command is deleted, add it to the delete array
+      // If the command is deleted, queue it for deletion
       if (!newCommand) {
-        await client.application.commands.delete(
-          oldCommand.id,
-          oldCommand.global ? undefined : guildId
+        tasks.push(
+          client.application.commands
+            .delete(oldCommand.id, oldCommand.global ? undefined : guildId)
+            .then(() => {
+              client.logger.info(
+                `${chalk.green("DELETED")} command ${chalk.yellow(oldCommand.name)}`
+              );
+            })
         );
-        client.logger.info(`${chalk.green("DELETED")} command ${chalk.yellow(oldCommand.name)}`);
       }
     }
 
@@ -52,51 +60,59 @@ async function syncCommands(client) {
     for (const newCommand of client.applicationCommands) {
       const oldCommand = oldCommands.find((c) => c.name === newCommand.name);
 
-      // If the command is new, add it
+      // If the command is new, queue it for creation
       if (!oldCommand) {
-        await client.application.commands.create(
-          newCommand,
-          newCommand.global ? undefined : guildId
+        tasks.push(
+          client.application.commands
+            .create(newCommand, newCommand.global ? undefined : guildId)
+            .then(() => {
+              client.logger.info(
+                `${chalk.green("ADDED")} command ${chalk.yellow(newCommand.name)}`
+              );
+            })
         );
-
-        client.logger.info(`${chalk.green("ADDED")} command ${chalk.yellow(newCommand.name)}`);
         continue;
       }
 
-      // If the command's scope (global/guild) has changed, delete the old one and add the new one
+      // If the command's scope (global/guild) has changed, delete the old one BEFORE creating the new one
       if (oldCommand.global !== newCommand.global) {
-        await client.application.commands.delete(
-          oldCommand.id,
-          oldCommand.global ? undefined : guildId
-        );
-        await client.application.commands.create(
-          newCommand,
-          newCommand.global ? undefined : guildId
-        );
-
-        client.logger.info(
-          `${chalk.green("UPDATED")} command ${chalk.yellow(
-            newCommand.name
-          )} (scope changed from ${oldCommand.global ? "global" : "guild"} to ${
-            newCommand.global ? "global" : "guild"
-          })`
+        tasks.push(
+          client.application.commands
+            .delete(oldCommand.id, oldCommand.global ? undefined : guildId)
+            .then(() =>
+              client.application.commands.create(
+                newCommand,
+                newCommand.global ? undefined : guildId
+              )
+            )
+            .then(() => {
+              client.logger.info(
+                `${chalk.green("UPDATED")} command ${chalk.yellow(
+                  newCommand.name
+                )} (scope changed from ${oldCommand.global ? "global" : "guild"} to ${
+                  newCommand.global ? "global" : "guild"
+                })`
+              );
+            })
         );
         continue;
       }
 
-      // If the command exists, check for changes then update it
+      // If the command exists, check for changes then queue it for update
       if (checkForChangesInCommand(oldCommand, newCommand)) {
-        await client.application.commands.edit(
-          oldCommand.id,
-          newCommand,
-          oldCommand.global ? undefined : guildId
-        );
-
-        client.logger.info(
-          `${chalk.green("UPDATED")} command ${chalk.yellow(newCommand.name)} (modified)`
+        tasks.push(
+          client.application.commands
+            .edit(oldCommand.id, newCommand, oldCommand.global ? undefined : guildId)
+            .then(() => {
+              client.logger.info(
+                `${chalk.green("UPDATED")} command ${chalk.yellow(newCommand.name)} (modified)`
+              );
+            })
         );
       }
     }
+
+    await Promise.all(tasks);
   }
 
   client.logger.info("Application commands have been synchronized.");

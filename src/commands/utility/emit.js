@@ -55,7 +55,9 @@ module.exports = class Command extends BaseCommand {
    * @returns {Promise<void>}
    */
   async executePrefix(client, message, args, metadata) {
-    const reply = await message.reply("This command is only available through slash commands.");
+    const reply = await message.reply(
+      t("commands:emit.slashOnly", { lng: metadata.locale, command: "emit" })
+    );
     setTimeout(() => {
       if (message.deletable) message.delete().catch(() => {});
       reply.delete().catch(() => {});
@@ -135,15 +137,15 @@ module.exports = class Command extends BaseCommand {
 
     // If no input was provided
     if (!focused || focused.length === 0) {
-      for (const ev of events.slice(0, 25)) {
-        choices.push({ name: ev, value: ev });
+      for (const event of events.slice(0, 25)) {
+        choices.push({ name: event, value: event });
       }
     }
 
     // If some type of input was provided
     else {
-      for (const ev of events.filter((ev) => ev.toLowerCase().match(focused)).slice(0, 25)) {
-        choices.push({ name: ev, value: ev });
+      for (const event of events.filter((e) => e.toLowerCase().match(focused)).slice(0, 25)) {
+        choices.push({ name: event, value: event });
       }
     }
 

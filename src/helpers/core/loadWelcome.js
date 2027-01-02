@@ -9,12 +9,12 @@ const { table } = require("table");
  */
 function loadWelcome(client) {
   // ansi colors with escape
-  let esc = "\u001b[0m";
-  let red = "\u001b[31m";
-  let blue = "\u001b[36m";
-  let green = "\u001b[32m";
-  let white = "\u001b[37m";
-  let yellow = "\u001b[33m";
+  const esc = "\u001b[0m";
+  const red = "\u001b[31m";
+  const blue = "\u001b[36m";
+  const green = "\u001b[32m";
+  const white = "\u001b[37m";
+  const yellow = "\u001b[33m";
 
   let vanity = [
     `y     __`,
@@ -43,9 +43,7 @@ function loadWelcome(client) {
       width: 72,
     },
     border: client.utils.getTableBorder("cyanBright"),
-    drawHorizontalLine: (lineIndex, rowCount) => {
-      return lineIndex === 0 || lineIndex === rowCount;
-    },
+    drawHorizontalLine: (lineIndex, rowCount) => lineIndex === 0 || lineIndex === rowCount,
   };
 
   const data = [

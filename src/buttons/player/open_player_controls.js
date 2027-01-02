@@ -28,11 +28,11 @@ module.exports = class Button extends BaseButton {
    * @param {import("@database/index").Structures.Guild} metadata
    * @returns {Promise<void>}
    */
-  async execute(client, interaction, metadata) {
+  async execute(client, interaction, _metadata) {
     await interaction.deferUpdate();
-    // const player = client.lavalink.players.get(interaction.guildId);
+
     await interaction.followUp({
-      content: "currently unavailable",
+      content: t("buttons:defaultResponse"),
       flags: "Ephemeral",
     });
     return;

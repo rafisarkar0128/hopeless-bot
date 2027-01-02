@@ -2,7 +2,7 @@ const { BaseEvent } = require("@structures/index");
 
 /**
  * A new Event extended from BaseEvent
- * @extends {BaseEvent}
+ * @augments {BaseEvent}
  */
 module.exports = class Event extends BaseEvent {
   constructor() {

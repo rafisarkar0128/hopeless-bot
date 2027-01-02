@@ -3,7 +3,7 @@ const chalk = require("chalk");
 
 /**
  * A new Event extended from BaseEvent
- * @extends {BaseEvent}
+ * @augments {BaseEvent}
  */
 module.exports = class Event extends BaseEvent {
   constructor() {
@@ -21,7 +21,7 @@ module.exports = class Event extends BaseEvent {
    * @param {unknown} [payload]
    * @returns {Promise<void>}
    */
-  async execute(client, node, error, payload) {
+  async execute(client, node, error, _payload) {
     client.logger.error(`Lavalink node (${chalk.magenta(node.id)}) errored.`);
     if (client.config.debug) console.error(error);
   }

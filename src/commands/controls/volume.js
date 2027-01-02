@@ -1,7 +1,6 @@
 const { BaseCommand } = require("@src/structures");
 const {
   SlashCommandBuilder,
-  PermissionFlagsBits,
   InteractionContextType,
   ApplicationIntegrationType,
 } = require("discord.js");

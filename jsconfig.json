@@ -15,5 +15,14 @@
       "@structures/*": ["./src/structures/*"]
     }
   },
-  "exclude": ["node_modules", "**/node_modules/*"]
+  "exclude": [
+    "node_modules",
+    "**/node_modules/*",
+    "dist",
+    "**/dist/*",
+    "build",
+    "**/build/*",
+    "out",
+    "**/out/*"
+  ]
 }

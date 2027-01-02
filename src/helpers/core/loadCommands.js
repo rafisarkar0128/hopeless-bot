@@ -50,15 +50,12 @@ async function loadCommands(client) {
       width: 15,
     },
     border: client.utils.getTableBorder("blue"),
-    drawHorizontalLine: (lineIndex, rowCount) => {
-      return (
-        lineIndex === 0 ||
-        lineIndex === 1 ||
-        lineIndex === 2 ||
-        lineIndex === rowCount ||
-        lineIndex === rowCount - 1
-      );
-    },
+    drawHorizontalLine: (lineIndex, rowCount) =>
+      lineIndex === 0 ||
+      lineIndex === 1 ||
+      lineIndex === 2 ||
+      lineIndex === rowCount ||
+      lineIndex === rowCount - 1,
     columns: [
       { alignment: "left", width: maxFileNameLength }, // Command Name
       { width: maxCategoryNameLength }, // Category
@@ -167,7 +164,7 @@ async function loadCommands(client) {
         if (typeof alias !== "string") {
           throw new TypeError(`Command alias must be a string.`);
         }
-        let aliasExist = client.aliases.get(alias);
+        const aliasExist = client.aliases.get(alias);
         if (aliasExist) {
           throw new Error(`Command alias "${alias}" is already in use for "${aliasExist}".`);
         }

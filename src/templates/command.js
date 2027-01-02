@@ -61,7 +61,7 @@ module.exports = class Command extends BaseCommand {
    * @returns {Promise<void>}
    */
   async executePrefix(client, message, args, metadata) {
-    await message.reply("This command is in development.");
+    await message.reply(t("commands:{name}.reply", { lng: metadata.language }));
   }
 
   /**
@@ -72,7 +72,7 @@ module.exports = class Command extends BaseCommand {
    * @returns {Promise<void>}
    */
   async executeSlash(client, interaction, metadata) {
-    await interaction.reply("This command is in development.");
+    await interaction.reply(t("commands:{name}.reply", { lng: metadata.language }));
   }
 
   /**

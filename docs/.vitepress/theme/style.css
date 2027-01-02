@@ -1,0 +1,15 @@
+.vp-doc p > a > img,
+.vp-doc p > img {
+  display: inline-block;
+  vertical-align: middle;
+  margin: 2px 4px 2px 0;
+}
+
+.vp-doc p > a > img,
+.vp-doc p > img,
+.vp-doc li > a > img,
+.vp-doc li > img {
+  display: inline-block;
+  vertical-align: middle;
+  margin: 2px 6px 2px 0;
+}
